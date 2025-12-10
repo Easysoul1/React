@@ -1,20 +1,17 @@
-import { useState } from 'react';
-import logo from './logo.svg';
-
+import React, { useState, useEffect } from 'react';
 
 function App() {
-  const [count, setCount] = useState(1);
-  
-  return (
-    <div className="App">
-    <button onClick={
-      () => {
-        setCount(count + 5);
-      }
-    }>Click to increase</button>  
-    <h1>{count}</h1>
-    </div>
-  );
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setCount((count) => count + 1);
+    }, 1000);
+  });
+
+  return <div>
+    <h1>I've rendered {count} times!</h1>
+  </div>; 
 }
 
 export default App;
